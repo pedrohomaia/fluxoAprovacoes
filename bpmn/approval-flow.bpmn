@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  id="Defs_Approval" targetNamespace="http://example.com/bpmn">
+  <process id="ApprovalProcess" name="Fluxo de Aprovação" isExecutable="true">
+    <startEvent id="Start" name="Pedido submetido"/>
+    <sequenceFlow id="f1" sourceRef="Start" targetRef="UserTask_Manager"/>
+    <userTask id="UserTask_Manager" name="Aprovação Gestor"/>
+    <sequenceFlow id="f2" sourceRef="UserTask_Manager" targetRef="Gateway_Manager"/>
+    <exclusiveGateway id="Gateway_Manager"/>
+    <sequenceFlow id="f3" sourceRef="Gateway_Manager" targetRef="UserTask_Finance">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${approved}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f4" sourceRef="Gateway_Manager" targetRef="End_Rejected">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${!approved}]]></conditionExpression>
+    </sequenceFlow>
+    <userTask id="UserTask_Finance" name="Aprovação Financeiro"/>
+    <sequenceFlow id="f5" sourceRef="UserTask_Finance" targetRef="Gateway_Finance"/>
+    <exclusiveGateway id="Gateway_Finance"/>
+    <sequenceFlow id="f6" sourceRef="Gateway_Finance" targetRef="End_Approved">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${approved}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f7" sourceRef="Gateway_Finance" targetRef="End_Rejected">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${!approved}]]></conditionExpression>
+    </sequenceFlow>
+    <endEvent id="End_Approved" name="Aprovado"/>
+    <endEvent id="End_Rejected" name="Reprovado"/>
+  </process>
+</definitions>
